@@ -17,16 +17,17 @@ void uart_init(){
     UART->PSELRTS = 0xFFFFFFFF;
     UART->BAUDRATE = 0x00275000;
     UART->ENABLE = 4;
-    for (volatile int i = 0; i < 10000; i++);  // gi UART tid til å starte
+    for (volatile int i = 0; i < 10000; i++); 
     UART->TASKS_STARTRX = 1;
 }
 
 void uart_send(char letter){
     UART->EVENTS_TXDRDY = 0;
     UART->TASKS_STARTTX = 1;
-    for (volatile int i = 0; i < 10; i++);  // gi STARTTX tid
     UART->TXD = letter;
+
     while(!UART->EVENTS_TXDRDY);
+
     UART->EVENTS_TXDRDY = 0;
     UART->TASKS_STOPTX = 1;
 }
